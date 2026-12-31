@@ -8,6 +8,7 @@ export function SleepDialWidget() {
   const { state, updateState } = usePlanner();
   const svgRef = useRef<SVGSVGElement | null>(null);
   const [dragging, setDragging] = useState(false);
+  const isLight = state.theme === 'light';
 
   const tk = dateKey(todayDate());
   const hrs = state.sleep[tk] ?? 7;
@@ -45,24 +46,25 @@ export function SleepDialWidget() {
 
   return (
     <div
-      className="bento-card flex h-full flex-col justify-between p-5 text-[#f3eee9]"
+      className="bento-card flex h-full flex-col justify-between p-5 text-[var(--ink)]"
       style={{
-        background:
-          'linear-gradient(160deg, rgba(44,32,78,0.88), rgba(20,16,38,0.92))',
+        background: isLight
+          ? 'linear-gradient(160deg, color-mix(in srgb, var(--a1) 52%, var(--card)), var(--card))'
+          : 'linear-gradient(160deg, color-mix(in srgb, var(--p2) 60%, var(--card-solid)), color-mix(in srgb, var(--deep) 88%, var(--card-solid)))',
       }}
     >
       <div className="flex items-start justify-between">
         <div>
-          <h3 className="font-serif-display text-[22px] text-[#f6f1eb] leading-none">
+          <h3 className="font-serif-display text-[22px] text-[var(--ink)] leading-none">
             Sleep
           </h3>
-          <p className="mt-1 text-[12.5px] text-[#beb6d4]">
+          <p className="mt-1 text-[12.5px] text-[var(--mute)]">
             {hrs >= 7.5
               ? 'Well rested'
               : `${(8 - hrs).toFixed(2).replace(/\.?0+$/, '')}h short of 8h`}
           </p>
         </div>
-        <span className="text-[12px] text-[#d9bd8a]">Drag the moon</span>
+        <span className="text-[12px] text-[var(--gold)]">Drag the moon</span>
       </div>
 
       {/* Draggable Moon Dial */}
@@ -104,13 +106,26 @@ export function SleepDialWidget() {
         >
           <defs>
             <linearGradient id="sleepArcGrad" x1="0" x2="1">
-              <stop offset="0" stopColor="#8975c4" />
-              <stop offset="1" stopColor="#e5c896" />
+              <stop offset="0" stopColor="var(--p1)" />
+              <stop offset="1" stopColor="var(--gold)" />
             </linearGradient>
             <radialGradient id="moonHalo">
-              <stop offset="0" stopColor="#fff3d6" stopOpacity="0.6" />
-              <stop offset="1" stopColor="#fff3d6" stopOpacity="0" />
+              <stop
+                offset="0"
+                stopColor={isLight ? 'var(--p1)' : '#fff3d6'}
+                stopOpacity={isLight ? '0.28' : '0.6'}
+              />
+              <stop
+                offset="1"
+                stopColor={isLight ? 'var(--p1)' : '#fff3d6'}
+                stopOpacity="0"
+              />
             </radialGradient>
+            <mask id="sleepMoonCut">
+              <rect width="260" height="140" fill="black" />
+              <circle cx={px} cy={py} r="15" fill="white" />
+              <circle cx={px + 5.5} cy={py - 3.5} r="12" fill="black" />
+            </mask>
           </defs>
 
           {[
@@ -127,16 +142,19 @@ export function SleepDialWidget() {
               cx={sx}
               cy={sy}
               r={i % 2 === 0 ? 1.5 : 1}
-              fill="#fff"
+              fill={isLight ? 'var(--accent)' : '#fff'}
               className="anim-twinkle"
-              style={{ animationDelay: `${i * 0.45}s` }}
+              style={{
+                opacity: isLight ? 0.5 : 0.85,
+                animationDelay: `${i * 0.45}s`,
+              }}
             />
           ))}
 
           <path
             d={`M${cx - r} ${cy} A${r} ${r} 0 0 1 ${cx + r} ${cy}`}
             fill="none"
-            stroke="rgba(255,255,255,0.12)"
+            stroke="var(--line)"
             strokeWidth="10"
             strokeLinecap="round"
           />
@@ -154,7 +172,7 @@ export function SleepDialWidget() {
             textAnchor="middle"
             className="font-serif-display"
             fontSize="36"
-            fill="#faf4ee"
+            fill="var(--ink)"
           >
             {formatHrs(hrs)}
           </text>
@@ -163,14 +181,19 @@ export function SleepDialWidget() {
             y={cy - 3}
             textAnchor="middle"
             fontSize="12"
-            fill="#beb6d4"
+            fill="var(--mute)"
           >
             last night
           </text>
 
           <circle cx={px} cy={py} r="28" fill="url(#moonHalo)" />
-          <circle cx={px} cy={py} r="15" fill="#f7ebd2" />
-          <circle cx={px + 5.5} cy={py - 3.5} r="12" fill="#231a3f" />
+          <circle
+            cx={px}
+            cy={py}
+            r="15"
+            fill={isLight ? 'var(--p1)' : '#f7ebd2'}
+            mask="url(#sleepMoonCut)"
+          />
         </svg>
       </div>
 
@@ -188,13 +211,13 @@ export function SleepDialWidget() {
                   style={{
                     height: `${pct}%`,
                     background: v
-                      ? 'linear-gradient(180deg, #dcd0f5, #8a73c2)'
-                      : 'rgba(255,255,255,0.12)',
+                      ? 'linear-gradient(180deg, var(--accent), var(--p1))'
+                      : 'var(--line)',
                   }}
                   title={v ? `${formatHrs(v)}` : 'No sleep logged'}
                 />
               </div>
-              <span className="text-[11px] text-[#beb6d4]">
+              <span className="text-[11px] text-[var(--mute)]">
                 {DOW_SHORT[(d.getDay() + 6) % 7][0]}
               </span>
             </div>

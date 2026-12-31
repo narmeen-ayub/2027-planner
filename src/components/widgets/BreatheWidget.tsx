@@ -109,10 +109,10 @@ export function BreatheWidget() {
           >
             <svg viewBox="0 0 120 120" className="absolute inset-0 h-full w-full">
               <defs>
-                <radialGradient id="orbGrad" cx="0.35" cy="0.3" r="0.7">
-                  <stop offset="0" stopColor="#e8f5f6" stopOpacity="0.92" />
-                  <stop offset="0.6" stopColor="#9ec8cf" stopOpacity="0.55" />
-                  <stop offset="1" stopColor="#6c93ab" stopOpacity="0.35" />
+                <radialGradient id="orbGrad" cx="0.35" cy="0.3" r="0.72">
+                  <stop offset="0" stopColor="var(--gold)" stopOpacity="0.6" />
+                  <stop offset="0.55" stopColor="var(--accent)" stopOpacity="0.58" />
+                  <stop offset="1" stopColor="var(--p1)" stopOpacity="0.48" />
                 </radialGradient>
               </defs>
               {/* Scalloped flower petals */}
@@ -123,7 +123,7 @@ export function BreatheWidget() {
                   cy="34"
                   r="24"
                   fill="url(#orbGrad)"
-                  opacity="0.45"
+                  opacity="0.48"
                   transform={`rotate(${ang} 60 60)`}
                 />
               ))}
@@ -132,11 +132,18 @@ export function BreatheWidget() {
                 cy="60"
                 r="34"
                 fill="url(#orbGrad)"
-                stroke="rgba(255,255,255,0.45)"
+                stroke="var(--glass-b)"
                 strokeWidth="1.2"
               />
+              <circle
+                cx="60"
+                cy="60"
+                r="26"
+                fill="var(--card-solid)"
+                fillOpacity="0.45"
+              />
             </svg>
-            <span className="relative z-10 font-serif-display text-[17px] text-[#182230]">
+            <span className="relative z-10 font-serif-display text-[17px] text-[var(--ink)]">
               {active ? curPhase.label : 'Begin'}
             </span>
           </button>

@@ -7,6 +7,7 @@ import { dateKey, todayDate } from '@/lib/dates';
 
 export function WaterGlassWidget() {
   const { state, updateState, emitXp, toast } = usePlanner();
+  const isLight = state.theme === 'light';
   const [pouring, setPouring] = useState(false);
   const tk = dateKey(todayDate());
   const glasses = state.water[tk] ?? 0;
@@ -101,7 +102,11 @@ export function WaterGlassWidget() {
           <ellipse cx="81" cy="173" rx="44" ry="5" fill="#000" opacity="0.2" />
 
           <g clipPath="url(#waterGlassClip)">
-            <rect width="170" height="185" fill="rgba(255,255,255,0.06)" />
+            <rect
+              width="170"
+              height="185"
+              fill={isLight ? 'rgba(40,32,52,0.035)' : 'rgba(255,255,255,0.06)'}
+            />
             <g
               style={{
                 transform: `translateY(${translateY}px)`,
@@ -153,7 +158,7 @@ export function WaterGlassWidget() {
           <path
             d="M36 46 L126 46 L116 164 Q115 172 105 172 L57 172 Q47 172 46 164 Z"
             fill="none"
-            stroke="rgba(255,255,255,0.45)"
+            stroke={isLight ? 'rgba(40,32,52,0.22)' : 'rgba(255,255,255,0.45)'}
             strokeWidth="1.6"
           />
           <ellipse
@@ -162,7 +167,7 @@ export function WaterGlassWidget() {
             rx="45"
             ry="4.5"
             fill="none"
-            stroke="rgba(255,255,255,0.38)"
+            stroke={isLight ? 'rgba(40,32,52,0.18)' : 'rgba(255,255,255,0.38)'}
             strokeWidth="1.2"
           />
           <path

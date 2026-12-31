@@ -12,6 +12,7 @@ export function BookshelfWidget({
   onSelectBook?: (bookId: string) => void;
 }) {
   const { state, setActiveView } = usePlanner();
+  const isLight = state.theme === 'light';
   const status = get2027Status();
   const books = state.books;
 
@@ -42,9 +43,11 @@ export function BookshelfWidget({
 
       {/* Illustrated Cozy Wooden Shelf with Candle, Plant, Flip Calendar & Peeking Black Cat */}
       <div
-        className="relative rounded-2xl border border-white/10 px-4 pt-5"
+        className="relative rounded-2xl border border-[var(--line)] px-4 pt-5"
         style={{
-          background: 'linear-gradient(180deg, rgba(36,24,32,0.85), rgba(22,14,20,0.95))',
+          background: isLight
+            ? 'linear-gradient(180deg, color-mix(in srgb, var(--a1) 34%, var(--card-solid)), color-mix(in srgb, var(--a2) 32%, var(--bg)))'
+            : 'linear-gradient(180deg, color-mix(in srgb, var(--p2) 48%, var(--deep)), var(--deep2))',
         }}
       >
         <div className="flex items-end justify-between gap-2 pb-1">
@@ -66,7 +69,11 @@ export function BookshelfWidget({
                 <button
                   type="button"
                   onClick={() => setActiveView('library')}
-                  className="ml-2 self-center text-[12.5px] text-[#e8d9c5] underline underline-offset-4 hover:text-white"
+                  className={`ml-2 self-center text-[12.5px] underline underline-offset-4 ${
+                    isLight
+                      ? 'text-[var(--ink)] hover:text-[var(--accent)]'
+                      : 'text-[#e8d9c5] hover:text-white'
+                  }`}
                 >
                   Add your first book
                 </button>

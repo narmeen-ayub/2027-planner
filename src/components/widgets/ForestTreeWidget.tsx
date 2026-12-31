@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { Flame, Flower2, Sparkles } from 'lucide-react';
 import { usePlanner } from '@/context/PlannerContext';
+import type { MoodId } from '@/types/planner';
 import {
   computeTodayXp,
   computeTotalXp,
@@ -13,9 +14,107 @@ import {
   todayDate,
 } from '@/lib/dates';
 
+interface ForestPalette {
+  blossomA: [string, string, string];
+  blossomB: [string, string, string];
+  petal: string;
+  hillBack: string;
+  hillFront: string;
+  shadow: string;
+}
+
+const DARK_FOREST: Record<MoodId, ForestPalette> = {
+  midnight: {
+    blossomA: ['#e8f0ff', '#a8c0f0', '#5872b8'],
+    blossomB: ['#f4f7ff', '#c2d3f7', '#6d88cc'],
+    petal: '#c8d8f8',
+    hillBack: '#2b3d63',
+    hillFront: '#3a537f',
+    shadow: '#10182e',
+  },
+  bordeaux: {
+    blossomA: ['#ffeaf0', '#f0a6bb', '#b84b6a'],
+    blossomB: ['#fff4f7', '#f6c2d1', '#cc6482'],
+    petal: '#f5b8c8',
+    hillBack: '#4a1d2d',
+    hillFront: '#63273c',
+    shadow: '#1f0a12',
+  },
+  champagne: {
+    blossomA: ['#fff4da', '#edd093', '#b88b46'],
+    blossomB: ['#fffaf0', '#f5e0b0', '#cca059'],
+    petal: '#f3dfb0',
+    hillBack: '#4a351b',
+    hillFront: '#664a26',
+    shadow: '#211609',
+  },
+  riviera: {
+    blossomA: ['#e3f7f4', '#9edcd5', '#449a96'],
+    blossomB: ['#f2fcfa', '#bae8e2', '#5db0ab'],
+    petal: '#b2e3dd',
+    hillBack: '#1b474b',
+    hillFront: '#286468',
+    shadow: '#0c2224',
+  },
+  amethyst: {
+    blossomA: ['#f3ebff', '#cfb4f5', '#875ec4'],
+    blossomB: ['#faf5ff', '#decbfa', '#9f78d6'],
+    petal: '#d9c2f7',
+    hillBack: '#372159',
+    hillFront: '#4d307a',
+    shadow: '#180d29',
+  },
+};
+
+const LIGHT_FOREST: Record<MoodId, ForestPalette> = {
+  midnight: {
+    blossomA: ['#e8efff', '#a6bef0', '#5872b8'],
+    blossomB: ['#f4f7ff', '#bfd1f7', '#6d88cc'],
+    petal: '#9bb4ea',
+    hillBack: '#8fa4d4',
+    hillFront: '#6f87be',
+    shadow: '#384c82',
+  },
+  bordeaux: {
+    blossomA: ['#ffedf2', '#eca2b8', '#b54d6b'],
+    blossomB: ['#fff5f8', '#f5c2d1', '#c96885'],
+    petal: '#e59ab0',
+    hillBack: '#cf97a6',
+    hillFront: '#b36f83',
+    shadow: '#6e233a',
+  },
+  champagne: {
+    blossomA: ['#fff6e0', '#ebd094', '#b38642'],
+    blossomB: ['#fffbf0', '#f5dfb2', '#c99c55'],
+    petal: '#e0bc78',
+    hillBack: '#d4b88a',
+    hillFront: '#b5925d',
+    shadow: '#6b4d27',
+  },
+  riviera: {
+    blossomA: ['#e5f8f5', '#92d6cf', '#398f8c'],
+    blossomB: ['#f2fcfa', '#b3e5df', '#4fa6a1'],
+    petal: '#7bc7c0',
+    hillBack: '#8cc4be',
+    hillFront: '#63a39e',
+    shadow: '#1f5a60',
+  },
+  amethyst: {
+    blossomA: ['#f4edff', '#c9abf2', '#8256bf'],
+    blossomB: ['#faf5ff', '#ddc7fa', '#9b70d4'],
+    petal: '#bfa0eb',
+    hillBack: '#b59cd9',
+    hillFront: '#9474c2',
+    shadow: '#4d317d',
+  },
+};
+
 export function ForestTreeWidget() {
   const { state, emitXp } = usePlanner();
   const [petals, setPetals] = useState<{ id: number; x: number; px: number; py: number; pr: number }[]>([]);
+  const isLight = state.theme === 'light';
+  const mood: MoodId = state.mood in DARK_FOREST ? state.mood : 'midnight';
+  const fp = isLight ? LIGHT_FOREST[mood] : DARK_FOREST[mood];
 
   const totalXp = computeTotalXp(state);
   const todayXp = computeTodayXp(state);
@@ -36,7 +135,7 @@ export function ForestTreeWidget() {
       pr: (Math.random() - 0.5) * 320,
     }));
     setPetals(batch);
-    emitXp(e.currentTarget, `${current.name}`, '#f5c2cf');
+    emitXp(e.currentTarget, `${current.name}`, fp.petal);
     setTimeout(() => setPetals([]), 1500);
   };
 
@@ -45,51 +144,52 @@ export function ForestTreeWidget() {
       onClick={shakeTree}
       className="bento-card flex h-full cursor-pointer flex-col justify-between overflow-hidden p-5 select-none"
       style={{
-        background:
-          'linear-gradient(175deg, rgba(28,36,56,0.75), rgba(30,52,44,0.58))',
+        background: isLight
+          ? 'linear-gradient(175deg, var(--card), color-mix(in srgb, var(--a1) 42%, var(--card)))'
+          : 'linear-gradient(175deg, color-mix(in srgb, var(--p2) 48%, var(--card)), color-mix(in srgb, var(--deep) 74%, var(--card)))',
       }}
       title="Tap to shake blossom petals"
     >
       <div className="flex items-start justify-between gap-2">
         <div>
-          <h3 className="font-serif-display text-[22px] text-[#f5efe8] leading-none">
+          <h3 className="font-serif-display text-[22px] text-[var(--ink)] leading-none">
             Forest
           </h3>
-          <p className="mt-1 text-[12.5px] text-[#c2ccc4]">
+          <p className="mt-1 text-[12.5px] text-[var(--mute)]">
             Level {current.level} · {current.name}
             {next ? ` · ${xpToNext} XP until ${next.name}` : ' · Full sanctuary'}
           </p>
         </div>
         <div className="flex items-center gap-1.5 text-[11.5px]">
-          <span className="inline-flex items-center gap-1 rounded-full bg-black/25 px-2.5 py-1 text-[#ffd79e]">
+          <span className="inline-flex items-center gap-1 rounded-full border border-[var(--line)] bg-[var(--card2)] px-2.5 py-1 text-[var(--gold)]">
             <Flame className="h-3 w-3" /> {bestStreak}
           </span>
-          <span className="inline-flex items-center gap-1 rounded-full bg-black/25 px-2.5 py-1 text-[#f3b6c6]">
+          <span className="inline-flex items-center gap-1 rounded-full border border-[var(--line)] bg-[var(--card2)] px-2.5 py-1 text-[var(--accent)]">
             <Flower2 className="h-3 w-3" /> {bloomCount}
           </span>
         </div>
       </div>
 
-      {/* Illustrated Cherry-Blossom Tree */}
+      {/* Illustrated Blossom Tree */}
       <div className="relative my-2 flex justify-center">
         <svg viewBox="0 0 320 190" className="h-[175px] w-full max-w-[320px] overflow-visible">
           <defs>
             <radialGradient id="blossomA" cx="0.35" cy="0.3" r="0.7">
-              <stop offset="0" stopColor="#ffeaf0" />
-              <stop offset="0.6" stopColor="#f2b6c7" />
-              <stop offset="1" stopColor="#c77691" />
+              <stop offset="0" stopColor={fp.blossomA[0]} />
+              <stop offset="0.6" stopColor={fp.blossomA[1]} />
+              <stop offset="1" stopColor={fp.blossomA[2]} />
             </radialGradient>
             <radialGradient id="blossomB" cx="0.4" cy="0.3" r="0.7">
-              <stop offset="0" stopColor="#fff4f7" />
-              <stop offset="0.65" stopColor="#f5c9d5" />
-              <stop offset="1" stopColor="#d98fa7" />
+              <stop offset="0" stopColor={fp.blossomB[0]} />
+              <stop offset="0.65" stopColor={fp.blossomB[1]} />
+              <stop offset="1" stopColor={fp.blossomB[2]} />
             </radialGradient>
           </defs>
 
           {/* Ground hill */}
-          <ellipse cx="160" cy="176" rx="135" ry="20" fill="#3a634f" opacity="0.75" />
-          <ellipse cx="160" cy="172" rx="95" ry="12" fill="#4f8266" opacity="0.7" />
-          <ellipse cx="160" cy="169" rx="34" ry="5" fill="#172b22" opacity="0.4" />
+          <ellipse cx="160" cy="176" rx="135" ry="20" fill={fp.hillBack} opacity="0.75" />
+          <ellipse cx="160" cy="172" rx="95" ry="12" fill={fp.hillFront} opacity="0.75" />
+          <ellipse cx="160" cy="169" rx="34" ry="5" fill={fp.shadow} opacity="0.35" />
 
           {/* Trunk */}
           <path
@@ -141,8 +241,8 @@ export function ForestTreeWidget() {
               cy={169 + (i % 3) * 2.5}
               rx="3.5"
               ry="1.8"
-              fill="#f5c6d4"
-              opacity="0.7"
+              fill={fp.petal}
+              opacity="0.78"
               transform={`rotate(${i * 22} ${px} 170)`}
             />
           ))}
@@ -155,7 +255,7 @@ export function ForestTreeWidget() {
               cy={70}
               rx="4.5"
               ry="2.6"
-              fill="#ffd6e3"
+              fill={fp.petal}
               style={
                 {
                   '--px': `${p.px}px`,
@@ -171,18 +271,18 @@ export function ForestTreeWidget() {
 
       {/* XP bar */}
       <div className="space-y-1.5">
-        <div className="h-2 w-full overflow-hidden rounded-full bg-black/30">
+        <div className="h-2 w-full overflow-hidden rounded-full bg-[var(--line)]">
           <div
             className="h-full rounded-full transition-all duration-700"
             style={{
               width: `${Math.max(4, pct)}%`,
-              background: 'linear-gradient(90deg, #7db896, #f5c6d4)',
+              background: 'linear-gradient(90deg, var(--p1), var(--gold))',
             }}
           />
         </div>
-        <div className="flex items-center justify-between text-[12px] text-[#c2ccc4]">
+        <div className="flex items-center justify-between text-[12px] text-[var(--mute)]">
           <span className="inline-flex items-center gap-1">
-            <Sparkles className="h-3 w-3 text-[#f3dfb0]" />
+            <Sparkles className="h-3 w-3 text-[var(--gold)]" />
             {totalXp} total XP
           </span>
           <span>+{todayXp} earned today</span>
