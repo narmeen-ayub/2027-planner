@@ -32,12 +32,12 @@ A cloud-synced, cozy twilight 2027 life planner built with **Next.js 15**, **Sup
    `https://<your-project>.supabase.co/auth/v1/callback`
 5. In **Supabase → Authentication → URL Configuration**, add:
    - `http://localhost:3000/api/auth/callback`
-   - `https://<your-app>.onrender.com/api/auth/callback`
-6. Add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (or `NEXT_PUBLIC_SUPABASE_ANON_KEY`) to `.env.local` (and Render environment variables).
+   - `https://<your-site>.netlify.app/api/auth/callback`
+6. Add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (or `NEXT_PUBLIC_SUPABASE_ANON_KEY`) to `.env.local` (and Netlify environment variables).
 
-## Deploy to Render
+## Deploy to Netlify
 
 1. Push this folder to a private GitHub repository.
-2. In [Render](https://render.com), create a new **Web Service** or **Blueprint** connected to that GitHub repository (Render detects [`render.yaml`](./render.yaml) automatically).
-3. Add your environment variables in Render (`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `GEMINI_API_KEY`, optional `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, and `NEXT_PUBLIC_APP_URL` set to your `https://<your-app>.onrender.com` URL).
+2. In [Netlify](https://app.netlify.com), click **Add new project** → **Import an existing project** → **GitHub** and select that repository (Netlify reads [`netlify.toml`](./netlify.toml) automatically).
+3. Add your environment variables in Netlify (`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `GEMINI_API_KEY`, optional `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, and optional `NEXT_PUBLIC_APP_URL`).
 4. Deploy and install it as a PWA on your phone ("Add to Home Screen").
