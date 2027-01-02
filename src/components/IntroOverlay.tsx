@@ -3,7 +3,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { usePlanner } from '@/context/PlannerContext';
 
-const SEEN_KEY = 'planner2027.intro.seen';
+const RESUME_AFTER_MS = 2 * 60 * 1000;
 const WORDS = ['Visions', 'Goals', 'Habits', 'Wealth', 'Rituals', 'Journal'];
 const RINGS = [
   { rot: -20, rx: 335, ry: 92, rd: 0.2, od: 4.2 },
@@ -18,6 +18,7 @@ export function IntroOverlay() {
   const [exiting, setExiting] = useState(false);
   const [runId, setRunId] = useState(0);
   const exitingRef = useRef(false);
+  const hiddenAtRef = useRef<number | null>(null);
 
   const dismiss = useCallback(() => {
     if (exitingRef.current) return;
@@ -30,24 +31,40 @@ export function IntroOverlay() {
     }, 950);
   }, []);
 
-  // Play once per session on initial mount
+  // Play on every app open / page load (respecting prefers-reduced-motion)
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduced) return;
+    exitingRef.current = false;
+    setExiting(false);
+    setVisible(true);
+  }, []);
 
-    let seen = false;
-    try {
-      seen = sessionStorage.getItem(SEEN_KEY) === '1';
-      sessionStorage.setItem(SEEN_KEY, '1');
-    } catch {
-      seen = false;
-    }
-
-    if (!seen) {
-      exitingRef.current = false;
-      setExiting(false);
-      setVisible(true);
-    }
+  // Replay when resuming installed phone PWA / tab after being away 2+ minutes
+  useEffect(() => {
+    const onVisibility = () => {
+      if (document.visibilityState === 'hidden') {
+        hiddenAtRef.current = Date.now();
+        return;
+      }
+      if (
+        document.visibilityState === 'visible' &&
+        hiddenAtRef.current !== null &&
+        Date.now() - hiddenAtRef.current >= RESUME_AFTER_MS
+      ) {
+        hiddenAtRef.current = null;
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduced) return;
+        exitingRef.current = false;
+        setExiting(false);
+        setRunId((r) => r + 1);
+        setVisible(true);
+      } else {
+        hiddenAtRef.current = null;
+      }
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => document.removeEventListener('visibilitychange', onVisibility);
   }, []);
 
   // Replay whenever requested from Settings
@@ -185,7 +202,7 @@ export function IntroOverlay() {
               width: `${sp.s}px`,
               height: `${sp.s}px`,
               margin: `${-sp.s / 2}px`,
-              background: 'radial-gradient(circle at 35% 30%, #fff, #f1e3cf 60%, #c9a36a)',
+              background: 'radial-gradient(circle at 35% 30%, #fff, var(--accent) 55%, var(--gold))',
               ['--dx']: `${sp.dx}px`,
               ['--dy']: `${sp.dy}px`,
               animation: 'introSparkBurst 1.8s cubic-bezier(0.1, 0.7, 0.2, 1) 3.55s forwards',
@@ -221,9 +238,9 @@ export function IntroOverlay() {
       >
         <defs>
           <linearGradient id="ogold" x1="0" x2="1">
-            <stop offset="0" stopColor="#c9a36a" stopOpacity="0.2" />
-            <stop offset="0.5" stopColor="#f0d49a" />
-            <stop offset="1" stopColor="#c9a36a" stopOpacity="0.2" />
+            <stop offset="0" stopColor="var(--gold-btn-1)" stopOpacity="0.22" />
+            <stop offset="0.5" stopColor="var(--gold)" />
+            <stop offset="1" stopColor="var(--gold-btn-1)" stopOpacity="0.22" />
           </linearGradient>
           <radialGradient id="opp" cx="0.35" cy="0.3" r="0.75">
             <stop offset="0" stopColor="#fff" />
@@ -341,7 +358,7 @@ export function IntroOverlay() {
         className="pointer-events-none absolute left-1/2 block h-px w-0 -translate-x-1/2"
         style={{
           top: 'calc(46% + var(--ow) * 0.195 + 70px)',
-          background: 'linear-gradient(90deg, transparent, #d9bd8a, transparent)',
+          background: 'linear-gradient(90deg, transparent, var(--gold), transparent)',
           animation: 'introLineExpand 1.2s ease 5.05s forwards',
         }}
       />
