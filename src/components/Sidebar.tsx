@@ -75,7 +75,7 @@ export function Sidebar({
     const isNarrow = !isMobile && collapsed;
     return (
       <div
-        className={`flex h-full flex-col justify-between border-r border-[var(--line)] px-3 py-5 transition-all duration-300 ${
+        className={`flex h-full flex-col overflow-hidden border-r border-[var(--line)] transition-all duration-300 ${
           isNarrow ? 'w-[76px]' : 'w-[248px]'
         }`}
         style={{
@@ -84,9 +84,10 @@ export function Sidebar({
           WebkitBackdropFilter: 'blur(26px) saturate(150%)',
         }}
       >
-        <div>
+        {/* Top brand header (pinned) */}
+        <div className="shrink-0 px-3 pb-3 pt-4">
           <div
-            className={`mb-7 flex items-center ${
+            className={`flex items-center ${
               isNarrow ? 'justify-center' : 'justify-between px-2'
             }`}
           >
@@ -96,7 +97,7 @@ export function Sidebar({
               className="flex items-center gap-2.5 text-left"
             >
               <span
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[var(--glass-b)] font-serif-display text-lg font-medium text-[#f5dfb0]"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[var(--glass-b)] font-serif-display text-lg font-medium text-[var(--on-p)]"
                 style={{
                   background: 'linear-gradient(155deg, var(--p1), var(--p2))',
                 }}
@@ -143,13 +144,16 @@ export function Sidebar({
             <button
               type="button"
               onClick={onToggleCollapse}
-              className="mx-auto mb-5 flex h-9 w-9 items-center justify-center rounded-xl text-[var(--mute)] hover:bg-[var(--card2)] hover:text-[var(--ink)]"
+              className="mx-auto mt-3 flex h-9 w-9 items-center justify-center rounded-xl text-[var(--mute)] hover:bg-[var(--card2)] hover:text-[var(--ink)]"
               aria-label="Expand sidebar"
             >
               <PanelLeftOpen className="h-4 w-4" />
             </button>
           )}
+        </div>
 
+        {/* Middle navigation list (scrollable) */}
+        <div className="custom-scrollbar min-h-0 flex-1 overflow-y-auto px-3 pb-3">
           <nav className="space-y-1" aria-label="Primary">
             {NAV_ITEMS.map(({ id, label, icon: Icon }) => {
               const active = activeView === id;
@@ -159,7 +163,7 @@ export function Sidebar({
                   type="button"
                   onClick={() => handleNav(id)}
                   title={isNarrow ? label : undefined}
-                  className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-[14.5px] transition-all ${
+                  className={`flex w-full items-center gap-3 rounded-xl px-3 py-2 text-[14px] transition-all ${
                     isNarrow ? 'justify-center px-0' : ''
                   } ${
                     active
@@ -174,7 +178,7 @@ export function Sidebar({
             })}
           </nav>
 
-          <div className="mt-6">
+          <div className="mt-4">
             <button
               type="button"
               onClick={() => {
@@ -192,7 +196,8 @@ export function Sidebar({
           </div>
         </div>
 
-        <div className="space-y-2 border-t border-[var(--line)] pt-4">
+        {/* Bottom footer (pinned — Mood, Light/Dark, Snow, Settings always visible) */}
+        <div className="shrink-0 space-y-1.5 border-t border-[var(--line)] px-3 py-3">
           <div className="relative">
             <button
               type="button"
@@ -218,7 +223,7 @@ export function Sidebar({
 
             {moodOpen && (
               <div
-                className={`absolute bottom-12 z-40 w-60 rounded-2xl border border-[var(--glass-b)] p-2 shadow-2xl ${
+                className={`absolute bottom-full z-40 mb-2 w-60 rounded-2xl border border-[var(--glass-b)] p-2 shadow-2xl ${
                   isNarrow ? 'left-12' : 'left-0'
                 }`}
                 style={{ background: 'var(--card-solid)' }}
@@ -333,7 +338,7 @@ export function Sidebar({
 
   return (
     <>
-      <aside className="sticky top-0 hidden h-screen shrink-0 lg:block z-30">
+      <aside className="sticky top-0 hidden h-dvh shrink-0 lg:block z-30">
         {sidebarContent(false)}
       </aside>
 

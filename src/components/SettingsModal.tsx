@@ -10,6 +10,7 @@ import {
   mergeWithDefaults,
 } from '@/lib/defaults';
 import type { AIProviderId, PlannerState } from '@/types/planner';
+import { ThemedSelect } from './ThemedSelect';
 
 type SettingsTab = 'profile' | 'areas' | 'ai' | 'cloud' | 'backup';
 
@@ -196,22 +197,21 @@ export function SettingsModal() {
                     }
                   />
                 </label>
-                <label className="block space-y-1">
-                  <span className="text-[12.5px] text-[var(--mute)]">Currency</span>
-                  <select
-                    className="input-field w-full"
+                <div className="space-y-1">
+                  <span className="block text-[12.5px] text-[var(--mute)]">Currency</span>
+                  <ThemedSelect
+                    className="w-full"
                     value={state.currency}
-                    onChange={(e) =>
-                      updateState((s) => ({ ...s, currency: e.target.value }))
+                    onChange={(v) =>
+                      updateState((s) => ({ ...s, currency: v }))
                     }
-                  >
-                    {['$', '€', '£', 'PKR', 'AED', 'CHF'].map((c) => (
-                      <option key={c} value={c}>
-                        {c}
-                      </option>
-                    ))}
-                  </select>
-                </label>
+                    ariaLabel="Currency"
+                    options={['$', '€', '£', 'PKR', 'AED', 'CHF'].map((c) => ({
+                      value: c,
+                      label: c,
+                    }))}
+                  />
+                </div>
               </div>
               <div className="border-t border-[var(--line)] pt-4 space-y-3">
                 <div className="bento-label">Gentle daily nudges</div>
@@ -399,25 +399,24 @@ export function SettingsModal() {
                 </div>
               </div>
 
-              <label className="block space-y-1">
-                <span className="text-[12.5px] text-[var(--mute)]">Model</span>
-                <select
-                  className="input-field w-full"
+              <div className="space-y-1">
+                <span className="block text-[12.5px] text-[var(--mute)]">Model</span>
+                <ThemedSelect
+                  className="w-full"
                   value={state.ai.model}
-                  onChange={(e) =>
+                  onChange={(v) =>
                     updateState((s) => ({
                       ...s,
-                      ai: { ...s.ai, model: e.target.value },
+                      ai: { ...s.ai, model: v },
                     }))
                   }
-                >
-                  {AI_PROVIDER_META[state.ai.provider].models.map((m) => (
-                    <option key={m} value={m}>
-                      {m}
-                    </option>
-                  ))}
-                </select>
-              </label>
+                  ariaLabel="AI Model"
+                  options={AI_PROVIDER_META[state.ai.provider].models.map((m) => ({
+                    value: m,
+                    label: m,
+                  }))}
+                />
+              </div>
 
               <label className="block space-y-1">
                 <span className="text-[12.5px] text-[var(--mute)]">

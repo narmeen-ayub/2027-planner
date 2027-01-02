@@ -7,6 +7,7 @@ import { createId } from '@/lib/defaults';
 import { dateKey, goalProgress, todayDate } from '@/lib/dates';
 import type { Goal, GoalMilestone } from '@/types/planner';
 import { LifeBalanceWidget } from '../widgets/LifeBalanceWidget';
+import { ThemedSelect } from '../ThemedSelect';
 
 export function GoalsView() {
   const { state, updateState, areaMap, openCoach, emitXp } = usePlanner();
@@ -427,20 +428,20 @@ export function GoalsView() {
               />
             </label>
             <div className="grid grid-cols-2 gap-3">
-              <label className="block space-y-1 text-[12.5px] text-[var(--mute)]">
-                Life area
-                <select
-                  className="input-field w-full"
+              <div className="space-y-1 text-[12.5px] text-[var(--mute)]">
+                <span className="block">Life area</span>
+                <ThemedSelect
                   value={fArea}
-                  onChange={(e) => setFArea(e.target.value)}
-                >
-                  {state.lifeAreas.map((a) => (
-                    <option key={a.id} value={a.id}>
-                      {a.name}
-                    </option>
-                  ))}
-                </select>
-              </label>
+                  onChange={setFArea}
+                  ariaLabel="Life area"
+                  className="w-full"
+                  options={state.lifeAreas.map((a) => ({
+                    value: a.id,
+                    label: a.name,
+                    dotColor: a.color,
+                  }))}
+                />
+              </div>
               <label className="block space-y-1 text-[12.5px] text-[var(--mute)]">
                 Unit (optional)
                 <input

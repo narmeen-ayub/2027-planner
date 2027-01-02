@@ -5,6 +5,7 @@ import { X } from 'lucide-react';
 import { usePlanner } from '@/context/PlannerContext';
 import { createId } from '@/lib/defaults';
 import { dateKey, todayDate } from '@/lib/dates';
+import { ThemedSelect } from './ThemedSelect';
 
 export function QuickAddModal() {
   const { state, updateState, quickAddOpen, setQuickAddOpen, toast } =
@@ -88,20 +89,20 @@ export function QuickAddModal() {
               onChange={(e) => setTime(e.target.value)}
             />
           </label>
-          <label className="block space-y-1">
-            <span className="text-[12.5px] text-[var(--mute)]">Life area</span>
-            <select
-              className="input-field w-full"
+          <div className="space-y-1">
+            <span className="block text-[12.5px] text-[var(--mute)]">Life area</span>
+            <ThemedSelect
               value={areaId}
-              onChange={(e) => setAreaId(e.target.value)}
-            >
-              {state.lifeAreas.map((a) => (
-                <option key={a.id} value={a.id}>
-                  {a.name}
-                </option>
-              ))}
-            </select>
-          </label>
+              onChange={setAreaId}
+              ariaLabel="Life area"
+              className="w-full"
+              options={state.lifeAreas.map((a) => ({
+                value: a.id,
+                label: a.name,
+                dotColor: a.color,
+              }))}
+            />
+          </div>
         </div>
 
         <div className="flex justify-end gap-2 pt-2">

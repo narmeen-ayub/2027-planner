@@ -12,6 +12,7 @@ import {
 } from '@/lib/dates';
 import { createId } from '@/lib/defaults';
 import type { Habit } from '@/types/planner';
+import { ThemedSelect } from '../ThemedSelect';
 
 export function HabitCardsWidget({
   showAddButton = true,
@@ -28,6 +29,7 @@ export function HabitCardsWidget({
   const [newKind, setNewKind] = useState<'binary' | 'count'>('binary');
   const [newTarget, setNewTarget] = useState(1);
   const [newUnit, setNewUnit] = useState('min');
+  const [rippleHabit, setRippleHabit] = useState<{ id: string; key: number } | null>(null);
 
   const doneCount = state.habits.filter((h) => isHabitDone(state, h, tk)).length;
 
@@ -43,6 +45,8 @@ export function HabitCardsWidget({
         habitLog: { ...prev.habitLog, [key]: next },
       }));
       if (next === 1) {
+        setRippleHabit({ id: habit.id, key: Date.now() });
+        setTimeout(() => setRippleHabit(null), 700);
         emitXp(targetEl, `+${habit.xp || 15} XP`, habit.color || areaMap[habit.areaId]?.color);
       }
     } else {
@@ -53,8 +57,12 @@ export function HabitCardsWidget({
         habitLog: { ...prev.habitLog, [key]: next },
       }));
       if (cur < habit.target && next >= habit.target) {
+        setRippleHabit({ id: habit.id, key: Date.now() });
+        setTimeout(() => setRippleHabit(null), 700);
         emitXp(targetEl, `+${habit.xp || 20} XP`, habit.color || areaMap[habit.areaId]?.color);
       } else if (next > cur) {
+        setRippleHabit({ id: habit.id, key: Date.now() });
+        setTimeout(() => setRippleHabit(null), 700);
         emitXp(targetEl, `+${step} ${habit.unit}`, 'var(--accent)');
       }
     }
@@ -173,22 +181,36 @@ export function HabitCardsWidget({
               }
             >
               <div className="flex items-center justify-between gap-1">
-                <span
-                  className="flex h-6 w-6 items-center justify-center rounded-full border transition-all"
-                  style={{
-                    backgroundColor: done ? areaColor : 'transparent',
-                    borderColor: done ? areaColor : 'var(--mute)',
-                  }}
-                >
-                  {done ? (
-                    <Check className="h-3.5 w-3.5 text-[#14111a] stroke-[2.6]" />
-                  ) : (
-                    <Plus className="h-3 w-3 text-[var(--mute)] opacity-0 group-hover:opacity-100 transition-opacity" />
+                <span className="relative flex h-6 w-6 items-center justify-center">
+                  {rippleHabit?.id === h.id && (
+                    <span
+                      key={rippleHabit.key}
+                      aria-hidden="true"
+                      className="anim-check-ripple pointer-events-none absolute inset-0 rounded-full border-2"
+                      style={{ borderColor: areaColor }}
+                    />
                   )}
+                  <span
+                    className="relative flex h-6 w-6 items-center justify-center rounded-full border transition-all"
+                    style={{
+                      backgroundColor: done ? areaColor : 'transparent',
+                      borderColor: done ? areaColor : 'var(--mute)',
+                    }}
+                  >
+                    {done ? (
+                      <Check className="h-3.5 w-3.5 text-[#14111a] stroke-[2.6]" />
+                    ) : (
+                      <Plus className="h-3 w-3 text-[var(--mute)] opacity-0 group-hover:opacity-100 transition-opacity" />
+                    )}
+                  </span>
                 </span>
                 <span className="flex items-center gap-1 text-[11px] text-[var(--mute)]">
                   {streak > 0 && (
-                    <span className="inline-flex items-center gap-0.5 text-[#f0be7a]">
+                    <span
+                      className={`inline-flex items-center gap-0.5 text-[var(--gold)] ${
+                        streak >= 3 ? 'anim-streak-glow' : ''
+                      }`}
+                    >
                       <Flame className="h-3 w-3" />
                       {streak}
                     </span>
@@ -272,31 +294,33 @@ export function HabitCardsWidget({
               />
             </label>
             <div className="grid grid-cols-2 gap-3">
-              <label className="block space-y-1">
-                <span className="text-[12.5px] text-[var(--mute)]">Life area</span>
-                <select
-                  className="input-field w-full"
+              <div className="space-y-1">
+                <span className="block text-[12.5px] text-[var(--mute)]">Life area</span>
+                <ThemedSelect
                   value={newArea}
-                  onChange={(e) => setNewArea(e.target.value)}
-                >
-                  {state.lifeAreas.map((a) => (
-                    <option key={a.id} value={a.id}>
-                      {a.name}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <label className="block space-y-1">
-                <span className="text-[12.5px] text-[var(--mute)]">Type</span>
-                <select
-                  className="input-field w-full"
+                  onChange={setNewArea}
+                  ariaLabel="Habit life area"
+                  className="w-full"
+                  options={state.lifeAreas.map((a) => ({
+                    value: a.id,
+                    label: a.name,
+                    dotColor: a.color,
+                  }))}
+                />
+              </div>
+              <div className="space-y-1">
+                <span className="block text-[12.5px] text-[var(--mute)]">Type</span>
+                <ThemedSelect
                   value={newKind}
-                  onChange={(e) => setNewKind(e.target.value as 'binary' | 'count')}
-                >
-                  <option value="binary">Done / Not done</option>
-                  <option value="count">Numeric target</option>
-                </select>
-              </label>
+                  onChange={(v) => setNewKind(v as 'binary' | 'count')}
+                  ariaLabel="Habit type"
+                  className="w-full"
+                  options={[
+                    { value: 'binary', label: 'Done / Not done' },
+                    { value: 'count', label: 'Numeric target' },
+                  ]}
+                />
+              </div>
             </div>
             {newKind === 'count' && (
               <div className="grid grid-cols-2 gap-3">

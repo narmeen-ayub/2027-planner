@@ -51,6 +51,7 @@ export function SpiritualView() {
   const graceActive = isSpiritualGraceDay(state, tk);
 
   const [loadingTimes, setLoadingTimes] = useState(false);
+  const [tasbihPulse, setTasbihPulse] = useState(0);
   const [cityInput, setCityInput] = useState(sp.city || 'Karachi');
   const [countryInput, setCountryInput] = useState(sp.country || 'Pakistan');
 
@@ -164,6 +165,7 @@ export function SpiritualView() {
       emitXp(e.currentTarget, `+10 XP · ${tasbihTarget} complete`, 'var(--gold)');
       toast(`${sp.tasbih.phrase} × ${tasbihTarget} completed.`);
     }
+    setTasbihPulse(Date.now());
   };
 
   const addDua = (e: React.FormEvent) => {
@@ -282,12 +284,12 @@ export function SpiritualView() {
               style={{ animationDelay: `${i * 0.4}s` }}
             />
           ))}
-          {/* Warm glowing lantern */}
+          {/* Warm glowing lantern with subtle pulse */}
           <g transform="translate(520, 12)">
             <g className="anim-float">
-              <line x1="20" y1="0" x2="20" y2="28" stroke="#d9bd8a" strokeWidth="1.2" />
-              <circle cx="20" cy="48" r="26" fill="#ffd98a" opacity="0.2" />
-              <path d="M12 30 H28 L31 38 L27 64 H13 L9 38 Z" fill="rgba(255,220,145,0.28)" stroke="#d9bd8a" strokeWidth="1.2" />
+              <line x1="20" y1="0" x2="20" y2="28" stroke="var(--gold)" strokeWidth="1.2" />
+              <circle cx="20" cy="48" r="30" fill="#ffd98a" opacity="0.22" className="anim-twinkle" />
+              <path d="M12 30 H28 L31 38 L27 64 H13 L9 38 Z" fill="rgba(255,220,145,0.28)" stroke="var(--gold)" strokeWidth="1.2" />
               <ellipse cx="20" cy="49" rx="4" ry="7" fill="#ffe6a3" className="anim-candle" />
             </g>
           </g>
@@ -483,6 +485,13 @@ export function SpiritualView() {
             className="relative flex h-40 w-40 items-center justify-center rounded-full transition-transform active:scale-95 focus:outline-none"
             aria-label="Tap Tasbih"
           >
+            {tasbihPulse > 0 && (
+              <span
+                key={tasbihPulse}
+                aria-hidden="true"
+                className="anim-check-ripple pointer-events-none absolute inset-4 rounded-full border-2 border-[var(--gold)]"
+              />
+            )}
             <svg viewBox="0 0 140 140" className="absolute inset-0 h-full w-full">
               <circle cx="70" cy="70" r="58" fill="var(--card2)" stroke="var(--line)" strokeWidth="8" />
               <circle

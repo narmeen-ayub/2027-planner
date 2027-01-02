@@ -295,6 +295,10 @@ export interface Book {
   rating: number; // 0..5
   color: string;
   finishedAt?: string;
+  coverUrl?: string;
+  description?: string;
+  publishedYear?: string;
+  genre?: string;
 }
 
 export interface JournalEntry {
@@ -355,6 +359,22 @@ export interface SealedLetter {
   sealedAt?: string;
 }
 
+export type LetterKind = 'future' | 'open_when' | 'to_someone' | 'letting_go';
+
+export interface PersonalLetter {
+  id: string;
+  kind: LetterKind;
+  title: string;
+  recipient?: string;
+  unlockDate?: string; // YYYY-MM-DD for 'future'
+  openWhen?: string; // trigger label for 'open_when'
+  text: string;
+  sealed: boolean;
+  sealedAt?: string;
+  createdAt: string;
+  released?: boolean;
+}
+
 export interface PlannerState {
   version: 2;
   onboardingComplete: boolean;
@@ -400,6 +420,7 @@ export interface PlannerState {
   books: Book[];
   journal: JournalEntry[];
   letter: SealedLetter;
+  letters: PersonalLetter[];
   vision: {
     activeArea: string; // areaId or 'all'
     boards: Record<string, VisionBoard>;

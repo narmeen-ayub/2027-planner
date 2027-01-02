@@ -5,6 +5,7 @@ import { Camera, Sparkles, X } from 'lucide-react';
 import { usePlanner } from '@/context/PlannerContext';
 import { CHECKIN_MOODS } from '@/lib/defaults';
 import { MONTH_SHORT, computeTotalXp, getForestLevelInfo, isHabitDone } from '@/lib/dates';
+import { ThemedSelect } from './ThemedSelect';
 
 export function MonthlyWrappedModal() {
   const {
@@ -137,17 +138,16 @@ export function MonthlyWrappedModal() {
             </h2>
           </div>
           <div className="flex items-center gap-2">
-            <select
-              className="input-field py-1.5 text-[13px] w-auto"
+            <ThemedSelect
+              className="w-auto min-w-[140px] py-1.5 text-[13px]"
               value={selectedKey}
-              onChange={(e) => setSelectedKey(e.target.value)}
-            >
-              {options.map((o) => (
-                <option key={o.key} value={o.key}>
-                  {o.label}
-                </option>
-              ))}
-            </select>
+              onChange={setSelectedKey}
+              ariaLabel="Select month"
+              options={options.map((o) => ({
+                value: o.key,
+                label: o.label,
+              }))}
+            />
             <button
               type="button"
               onClick={() => setWrappedOpen(false)}

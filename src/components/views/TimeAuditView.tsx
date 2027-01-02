@@ -5,6 +5,7 @@ import { Sparkles, Trash2 } from 'lucide-react';
 import { usePlanner } from '@/context/PlannerContext';
 import { createId } from '@/lib/defaults';
 import type { TimeAuditMode } from '@/types/planner';
+import { ThemedSelect } from '../ThemedSelect';
 
 const MODES: { id: TimeAuditMode; label: string; color: string }[] = [
   { id: 'keep', label: 'Keep', color: 'var(--mute)' },
@@ -148,20 +149,19 @@ export function TimeAuditView() {
                       updateItem(item.id, { hours: Math.max(0, Number(e.target.value) || 0) })
                     }
                   />
-                  <select
-                    className="input-field py-2 text-[13.5px]"
+                  <ThemedSelect
+                    className="min-w-[126px] py-2 text-[13.5px]"
                     value={item.mode}
-                    aria-label="Decision"
-                    onChange={(e) =>
-                      updateItem(item.id, { mode: e.target.value as TimeAuditMode })
+                    ariaLabel="Decision"
+                    onChange={(v) =>
+                      updateItem(item.id, { mode: v as TimeAuditMode })
                     }
-                  >
-                    {MODES.map((m) => (
-                      <option key={m.id} value={m.id}>
-                        {m.label}
-                      </option>
-                    ))}
-                  </select>
+                    options={MODES.map((m) => ({
+                      value: m.id,
+                      label: m.label,
+                      dotColor: m.color,
+                    }))}
+                  />
                   <button
                     type="button"
                     onClick={() => {

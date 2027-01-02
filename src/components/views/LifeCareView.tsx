@@ -13,6 +13,7 @@ import {
   X,
 } from 'lucide-react';
 import { usePlanner } from '@/context/PlannerContext';
+import { ThemedSelect } from '../ThemedSelect';
 import { SUPPLEMENT_COLORS, createId } from '@/lib/defaults';
 import { dateKey, daysDiff, getCycleInfo, parseDateKey, todayDate } from '@/lib/dates';
 import type { LifeAdminKind } from '@/types/planner';
@@ -514,17 +515,16 @@ export function LifeCareView() {
             </div>
 
             <form onSubmit={addAdmin} className="flex flex-wrap gap-2">
-              <select
-                className="input-field w-auto py-2 text-[13px]"
+              <ThemedSelect
                 value={adminKind}
-                onChange={(e) => setAdminKind(e.target.value as LifeAdminKind)}
-              >
-                {ADMIN_KINDS.map((k) => (
-                  <option key={k.id} value={k.id}>
-                    {k.label}
-                  </option>
-                ))}
-              </select>
+                onChange={(v) => setAdminKind(v as LifeAdminKind)}
+                ariaLabel="Admin item type"
+                className="w-auto min-w-[132px] py-2 text-[13px]"
+                options={ADMIN_KINDS.map((k) => ({
+                  value: k.id,
+                  label: k.label,
+                }))}
+              />
               <input
                 className="input-field min-w-[140px] flex-1 py-2 text-[13.5px]"
                 placeholder="e.g. Cloud storage renewal"

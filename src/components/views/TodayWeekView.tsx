@@ -28,6 +28,7 @@ import {
   todayDate,
 } from '@/lib/dates';
 import { SoundscapeBar } from '../widgets/SoundscapeBar';
+import { ThemedSelect } from '../ThemedSelect';
 
 type SubTab = 'today' | 'week' | 'month';
 
@@ -57,6 +58,7 @@ export function TodayWeekView() {
   const [ritualInputM, setRitualInputM] = useState('');
   const [ritualInputE, setRitualInputE] = useState('');
   const [closingOpen, setClosingOpen] = useState(false);
+  const [rippleTask, setRippleTask] = useState<{ id: string; key: number } | null>(null);
   const [closeWin, setCloseWin] = useState('');
   const [moveUnfinished, setMoveUnfinished] = useState(true);
 
@@ -141,6 +143,8 @@ export function TodayWeekView() {
       },
     }));
     if (item && !item.done) {
+      setRippleTask({ id, key: Date.now() });
+      setTimeout(() => setRippleTask(null), 700);
       emitXp(e.currentTarget, '+10 XP', areaMap[item.areaId]?.color);
     }
   };
@@ -403,13 +407,24 @@ export function TodayWeekView() {
                           <button
                             type="button"
                             onClick={(e) => toggleTask(selectedDate, item.id, e)}
-                            className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${
-                              item.done
-                                ? 'border-[var(--gold)] bg-[var(--gold)] text-[#1a1410]'
-                                : 'border-[var(--gold)]/70'
-                            }`}
+                            className="relative flex h-5 w-5 shrink-0 items-center justify-center"
                           >
-                            {item.done && <Check className="h-3 w-3 stroke-[3]" />}
+                            {rippleTask?.id === item.id && (
+                              <span
+                                key={rippleTask.key}
+                                aria-hidden="true"
+                                className="anim-check-ripple pointer-events-none absolute inset-0 rounded-full border-2 border-[var(--gold)]"
+                              />
+                            )}
+                            <span
+                              className={`relative flex h-5 w-5 items-center justify-center rounded-full border transition-colors ${
+                                item.done
+                                  ? 'border-[var(--gold)] bg-[var(--gold)] text-[#1a1410]'
+                                  : 'border-[var(--gold)]/70'
+                              }`}
+                            >
+                              {item.done && <Check className="h-3 w-3 stroke-[3]" />}
+                            </span>
                           </button>
                         )}
                         <span className="w-12 shrink-0 text-[12.5px] tabular-nums text-[var(--mute)]">
@@ -470,17 +485,17 @@ export function TodayWeekView() {
                 value={newTitle}
                 onChange={(e) => setNewTitle(e.target.value)}
               />
-              <select
-                className="input-field w-auto"
+              <ThemedSelect
+                className="w-auto min-w-[132px]"
                 value={newArea}
-                onChange={(e) => setNewArea(e.target.value)}
-              >
-                {state.lifeAreas.map((a) => (
-                  <option key={a.id} value={a.id}>
-                    {a.name}
-                  </option>
-                ))}
-              </select>
+                onChange={setNewArea}
+                ariaLabel="Task life area"
+                options={state.lifeAreas.map((a) => ({
+                  value: a.id,
+                  label: a.name,
+                  dotColor: a.color,
+                }))}
+              />
               <button
                 type="submit"
                 className="pg-btn rounded-xl px-4 py-2 text-[14px] font-medium"

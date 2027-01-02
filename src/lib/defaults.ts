@@ -148,27 +148,123 @@ export const STARTER_HABITS: {
   { name: '10,000 steps', areaId: 'body', kind: 'binary', target: 1, unit: 'done', xp: 20 },
 ];
 
-export const JOURNAL_PROMPTS = [
-  'What would the gentlest, most intentional version of today look like?',
-  'What am I ready to leave behind in 2026?',
-  'Where did I hold back this week, and what would bold look like?',
-  'What does a rich life mean to me beyond numbers?',
-  'Who do I become when I keep the promises I make to myself?',
-  'What decision have I been postponing, and what is the smallest next step?',
-  'What made me feel most alive recently?',
-  'What would I try if I trusted myself completely?',
-  'Which relationship deserves more of my quiet presence?',
-  'What am I proud of that nobody saw?',
-  'What does my body need from me today?',
-  'What does "enough" look like this month?',
-  'If 2027 were a book, what would this chapter be titled?',
-  'What standard am I softly raising for myself?',
-  'Describe an ordinary Tuesday in December 2027, in detail.',
-  'Where am I already abundant?',
-  'What does rest feel like when I stop trying to earn it?',
-  'What boundary would protect my peace this week?',
-  'What am I curious about lately?',
-  'What will my future self thank me for doing this week?',
+export const JOURNAL_PROMPT_GROUPS: {
+  id: string;
+  label: string;
+  prompts: string[];
+}[] = [
+  {
+    id: 'gratitude',
+    label: 'Gratitude',
+    prompts: [
+      'Three tiny comforts that made today feel softer than expected.',
+      'Where am I already abundant right now?',
+      'Which ordinary moment from this week do I want to remember in five years?',
+      'Who quietly made my life lighter recently, and how can I thank them?',
+      'What about my home, body, or routine am I gently taking for granted?',
+      'What went better than my worried mind predicted?',
+      'Describe a small win from this month that deserves a quiet celebration.',
+    ],
+  },
+  {
+    id: 'growth',
+    label: 'Self-Growth',
+    prompts: [
+      'Who do I become when I keep the promises I make to myself?',
+      'What decision have I been postponing, and what is the smallest next step?',
+      'Where did I hold back this week, and what would bold look like?',
+      'What boundary would protect my peace this week?',
+      'What standard am I softly raising for myself?',
+      'What am I proud of that nobody else saw?',
+      'What habit or thought pattern am I outgrowing?',
+      'What am I genuinely curious about lately?',
+    ],
+  },
+  {
+    id: 'faith',
+    label: 'Faith & Peace',
+    prompts: [
+      'Where did I notice mercy or quiet ease showing up in my day?',
+      'What worry am I finally ready to hand over and trust the timing of?',
+      'What does rest feel like when I stop trying to earn it?',
+      'What does my body and heart need from me right now?',
+      'How can my work or daily care feel calm and meaningful today?',
+      'Who can I keep in a sincere silent prayer tonight?',
+      'What reminder brings my heart back to stillness when life feels loud?',
+    ],
+  },
+  {
+    id: 'heavy',
+    label: 'Heavy Days',
+    prompts: [
+      'What is sitting heavy on my chest today that I can put on paper instead?',
+      'If a friend felt exactly how I feel right now, what would I gently tell them?',
+      'What can I drop, delay, or do at half-energy today without guilt?',
+      'What is draining me most lately—and is it actually mine to carry?',
+      'What do I need to forgive myself for this week?',
+      'What is one tiny grounding thing I can do in the next ten minutes?',
+      'Which feeling just wants to be named right now instead of fixed?',
+    ],
+  },
+  {
+    id: 'dreams',
+    label: 'Dreams & 2027',
+    prompts: [
+      'What would the gentlest, most intentional version of today look like?',
+      'What am I ready to leave behind in 2026?',
+      'What does a rich life mean to me beyond numbers?',
+      'What made me feel most alive recently?',
+      'What would I try if I trusted myself completely?',
+      'Which relationship deserves more of my quiet presence?',
+      'What does "enough" look like this month?',
+      'If 2027 were a book, what would this chapter be titled?',
+      'Describe an ordinary Tuesday in December 2027, in detail.',
+      'What will my future self thank me for doing this week?',
+    ],
+  },
+];
+
+export const JOURNAL_PROMPTS: string[] = JOURNAL_PROMPT_GROUPS.flatMap(
+  (g) => g.prompts
+);
+
+export const OPEN_WHEN_PRESETS = [
+  'Open when you feel overwhelmed',
+  'Open when you need hope',
+  'Open when you celebrate a win',
+  'Open when you doubt yourself',
+  'Open on a quiet evening',
+];
+
+export const BOOK_GENRES = [
+  'Fiction',
+  'Thriller',
+  'Self-Growth',
+  'Islamic / Faith',
+  'Biography',
+  'Fantasy',
+  'Romance',
+  'Non-Fiction',
+  'Poetry',
+  'History',
+];
+
+export const PRINTED_SPINE_STYLES: {
+  bg: string;
+  ink: string;
+  accent: string;
+  band?: string;
+}[] = [
+  { bg: '#c9382b', ink: '#fff4e6', accent: '#f7d8b5' }, // vermilion red
+  { bg: '#264173', ink: '#f2f5ff', accent: '#c9d7f5' }, // deep navy
+  { bg: '#dce3f2', ink: '#1f2b4d', accent: '#4a5f99' }, // soft periwinkle
+  { bg: '#23242b', ink: '#f5efe6', accent: '#e0a96d', band: '#f5efe6' }, // charcoal w/ cream band
+  { bg: '#9fd0df', ink: '#173842', accent: '#2f6f80' }, // pale sky blue
+  { bg: '#386641', ink: '#f6f2e2', accent: '#d8e2b8' }, // forest sage
+  { bg: '#6b3a54', ink: '#faeef3', accent: '#e6b8cc' }, // dusty plum
+  { bg: '#d4a353', ink: '#291b0a', accent: '#5e3f18' }, // warm ochre
+  { bg: '#b85c48', ink: '#fff4ec', accent: '#f2d0be' }, // terracotta
+  { bg: '#e3d9f0', ink: '#32204f', accent: '#6d4fa1' }, // soft lavender
 ];
 
 export const BOOK_SPINE_COLORS = [
@@ -320,6 +416,7 @@ export function createBlankState(): PlannerState {
     books: [],
     journal: [],
     letter: { text: '', sealed: false },
+    letters: [],
     vision: {
       activeArea: 'all',
       boards,
@@ -427,6 +524,24 @@ export function mergeWithDefaults(raw: Partial<PlannerState>): PlannerState {
     ...DEFAULT_OVERVIEW_CARDS.filter((c) => !seen.has(c.id)),
   ];
 
+  const migratedLetters =
+    Array.isArray(raw.letters) && raw.letters.length > 0
+      ? raw.letters
+      : raw.letter?.text?.trim()
+      ? [
+          {
+            id: 'legacy-future-2027',
+            kind: 'future' as const,
+            title: 'Dear me, December 2027',
+            unlockDate: '2027-12-31',
+            text: raw.letter.text,
+            sealed: Boolean(raw.letter.sealed),
+            sealedAt: raw.letter.sealedAt,
+            createdAt: raw.letter.sealedAt || new Date().toISOString(),
+          },
+        ]
+      : [];
+
   return {
     ...base,
     ...raw,
@@ -450,6 +565,7 @@ export function mergeWithDefaults(raw: Partial<PlannerState>): PlannerState {
       ...base.letter,
       ...(raw.letter ?? {}),
     },
+    letters: migratedLetters,
     wealth: {
       ...base.wealth,
       ...(raw.wealth ?? {}),

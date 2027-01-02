@@ -15,10 +15,12 @@ import type {
   GmailSummary,
   GoogleCalendarEvent,
   LifeArea,
+  MoodId,
   PlannerState,
   SoundscapeKind,
   ViewId,
 } from '@/types/planner';
+import { applyThemeFavicon } from '@/lib/favicon';
 import {
   STORAGE_KEY,
   createBlankState,
@@ -276,8 +278,11 @@ export function PlannerProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (!hydrated) return;
     const root = document.documentElement;
-    root.dataset.mood = state.mood || 'midnight';
-    root.dataset.theme = state.theme || 'dark';
+    const mood = (state.mood || 'midnight') as MoodId;
+    const theme = state.theme || 'dark';
+    root.dataset.mood = mood;
+    root.dataset.theme = theme;
+    applyThemeFavicon(mood, theme);
   }, [state.mood, state.theme, hydrated]);
 
   // Check Supabase auth & load cloud profile if signed in

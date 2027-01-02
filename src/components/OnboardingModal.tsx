@@ -10,6 +10,7 @@ import {
   createId,
 } from '@/lib/defaults';
 import { dateKey, todayDate } from '@/lib/dates';
+import { applyThemeFavicon } from '@/lib/favicon';
 import type { Habit, LifeArea } from '@/types/planner';
 
 const CURRENCIES = ['$', '€', '£', 'PKR', 'AED', 'CHF'];
@@ -245,6 +246,7 @@ export function OnboardingModal() {
                   onClick={() => {
                     setMood(m.id);
                     document.documentElement.dataset.mood = m.id;
+                    applyThemeFavicon(m.id, state.theme || 'dark');
                   }}
                   className={`flex flex-col items-center gap-2 rounded-2xl border p-3 text-center transition-all ${
                     mood === m.id

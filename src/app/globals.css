@@ -3,14 +3,18 @@
 /* 2027 Planner — Dark Twilight default (Midnight mood) + 5 moods & Light/Dark toggle */
 :root,
 :root[data-mood="midnight"] {
+  color-scheme: dark;
   --p1: #4b61a6;
   --p2: #1c2854;
   --deep: #0e1428;
   --deep2: #080c19;
   --accent: #a6b9f0;
   --accent-strong: #6f89d8;
-  --gold: #d9bd8a;
-  --gold-soft: rgba(217, 189, 138, 0.22);
+  --gold: #9fb8f5;
+  --gold-soft: rgba(159, 184, 245, 0.22);
+  --gold-btn-1: #6280d6;
+  --gold-btn-2: #3b5299;
+  --gold-btn-shadow: rgba(59, 82, 153, 0.52);
   --bg: #0c1121;
   --sidebar-bg: rgba(14, 19, 36, 0.86);
   --card: rgba(22, 28, 52, 0.72);
@@ -37,7 +41,11 @@
   --deep2: #16070c;
   --accent: #e59ab0;
   --accent-strong: #b84b66;
-  --gold: #d9b67a;
+  --gold: #eda0b6;
+  --gold-soft: rgba(237, 160, 182, 0.22);
+  --gold-btn-1: #c45674;
+  --gold-btn-2: #872b45;
+  --gold-btn-shadow: rgba(135, 43, 69, 0.52);
   --bg: #150b10;
   --sidebar-bg: rgba(25, 12, 19, 0.88);
   --card: rgba(42, 20, 31, 0.7);
@@ -58,7 +66,11 @@
   --deep2: #171009;
   --accent: #eed29f;
   --accent-strong: #c9a15f;
-  --gold: #e5c385;
+  --gold: #ebd096;
+  --gold-soft: rgba(235, 208, 150, 0.22);
+  --gold-btn-1: #d4ad6a;
+  --gold-btn-2: #9c7438;
+  --gold-btn-shadow: rgba(120, 82, 30, 0.55);
   --bg: #140f0a;
   --sidebar-bg: rgba(24, 18, 12, 0.88);
   --card: rgba(40, 30, 19, 0.72);
@@ -79,7 +91,11 @@
   --deep2: #08181a;
   --accent: #8ad6cf;
   --accent-strong: #4ca9a6;
-  --gold: #e0c898;
+  --gold: #82dbd3;
+  --gold-soft: rgba(130, 219, 211, 0.22);
+  --gold-btn-1: #46a8a3;
+  --gold-btn-2: #246b6d;
+  --gold-btn-shadow: rgba(36, 107, 109, 0.52);
   --bg: #0a1416;
   --sidebar-bg: rgba(12, 24, 26, 0.88);
   --card: rgba(19, 39, 42, 0.72);
@@ -100,7 +116,11 @@
   --deep2: #10091e;
   --accent: #c5adf0;
   --accent-strong: #9472d4;
-  --gold: #e3c89c;
+  --gold: #ceb4f7;
+  --gold-soft: rgba(206, 180, 247, 0.22);
+  --gold-btn-1: #9a74db;
+  --gold-btn-2: #6240a3;
+  --gold-btn-shadow: rgba(98, 64, 163, 0.52);
   --bg: #0f0a19;
   --sidebar-bg: rgba(19, 13, 32, 0.88);
   --card: rgba(33, 22, 54, 0.72);
@@ -116,6 +136,7 @@
 
 /* Light mode overrides for all 5 moods */
 :root[data-theme="light"] {
+  color-scheme: light;
   --ink: #231d22;
   --mute: #6b6472;
   --line: rgba(40, 32, 52, 0.11);
@@ -123,7 +144,6 @@
   --hi: rgba(255, 255, 255, 0.92);
   --shadow: rgba(40, 32, 62, 0.14);
   --card2: rgba(40, 32, 52, 0.045);
-  --gold: #a68046;
 }
 
 :root[data-theme="light"][data-mood="midnight"] {
@@ -133,6 +153,11 @@
   --card-solid: #ffffff;
   --card-hover: rgba(255, 255, 255, 0.92);
   --accent: #3d5296;
+  --gold: #3c549e;
+  --gold-soft: rgba(60, 84, 158, 0.16);
+  --gold-btn-1: #536ec2;
+  --gold-btn-2: #344a8c;
+  --gold-btn-shadow: rgba(52, 74, 140, 0.34);
   --a1: rgba(168, 184, 232, 0.48);
   --a2: rgba(214, 198, 236, 0.42);
   --a3: rgba(182, 214, 232, 0.36);
@@ -146,6 +171,11 @@
   --card-solid: #fffaf6;
   --card-hover: rgba(255, 255, 255, 0.94);
   --accent: #7a2a3d;
+  --gold: #8c3048;
+  --gold-soft: rgba(140, 48, 72, 0.15);
+  --gold-btn-1: #b54865;
+  --gold-btn-2: #7e253d;
+  --gold-btn-shadow: rgba(126, 37, 61, 0.34);
   --a1: rgba(240, 200, 195, 0.5);
   --a2: rgba(240, 216, 178, 0.45);
   --a3: rgba(218, 198, 224, 0.36);
@@ -159,6 +189,11 @@
   --card-solid: #fffdf7;
   --card-hover: rgba(255, 255, 255, 0.94);
   --accent: #8c6632;
+  --gold: #966e34;
+  --gold-soft: rgba(150, 110, 52, 0.16);
+  --gold-btn-1: #c49a58;
+  --gold-btn-2: #8f682f;
+  --gold-btn-shadow: rgba(120, 82, 30, 0.34);
   --a1: rgba(243, 220, 172, 0.55);
   --a2: rgba(244, 208, 190, 0.4);
   --a3: rgba(226, 218, 198, 0.36);
@@ -172,6 +207,11 @@
   --card-solid: #ffffff;
   --card-hover: rgba(255, 255, 255, 0.94);
   --accent: #226a6f;
+  --gold: #207073;
+  --gold-soft: rgba(32, 112, 115, 0.15);
+  --gold-btn-1: #36918e;
+  --gold-btn-2: #1d5d61;
+  --gold-btn-shadow: rgba(29, 93, 97, 0.34);
   --a1: rgba(182, 228, 220, 0.55);
   --a2: rgba(245, 218, 196, 0.4);
   --a3: rgba(196, 226, 240, 0.4);
@@ -185,6 +225,11 @@
   --card-solid: #ffffff;
   --card-hover: rgba(255, 255, 255, 0.94);
   --accent: #62409c;
+  --gold: #6642a3;
+  --gold-soft: rgba(102, 66, 163, 0.15);
+  --gold-btn-1: #8962cc;
+  --gold-btn-2: #583694;
+  --gold-btn-shadow: rgba(88, 54, 148, 0.34);
   --a1: rgba(214, 196, 242, 0.55);
   --a2: rgba(242, 204, 222, 0.42);
   --a3: rgba(198, 210, 245, 0.4);
@@ -275,12 +320,56 @@ body::before {
 }
 
 .gold-btn {
-  background: linear-gradient(155deg, #d7b272, #a88044);
+  background: linear-gradient(155deg, var(--gold-btn-1), var(--gold-btn-2));
   color: #fff;
-  border: 1px solid rgba(255, 255, 255, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.24);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.32),
-    0 10px 22px -12px rgba(120, 82, 30, 0.6);
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 10px 22px -12px var(--gold-btn-shadow);
+  transition: filter 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.gold-btn:hover {
+  filter: brightness(1.07);
+}
+
+input[type="range"] {
+  accent-color: var(--gold);
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--line);
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  margin-top: -5px;
+  height: 16px;
+  width: 16px;
+  border-radius: 999px;
+  background: var(--gold);
+  border: 2px solid var(--card-solid);
+  box-shadow: 0 2px 8px var(--gold-btn-shadow);
+  cursor: pointer;
+}
+
+input[type="range"]::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--line);
+}
+
+input[type="range"]::-moz-range-thumb {
+  height: 16px;
+  width: 16px;
+  border-radius: 999px;
+  background: var(--gold);
+  border: 2px solid var(--card-solid);
+  box-shadow: 0 2px 8px var(--gold-btn-shadow);
+  cursor: pointer;
 }
 
 .input-field {
@@ -297,6 +386,12 @@ body::before {
 .input-field:focus {
   border-color: var(--gold);
   background: color-mix(in srgb, var(--card2) 150%, transparent);
+}
+
+select.input-field,
+select.input-field option {
+  background-color: var(--card-solid);
+  color: var(--ink);
 }
 
 /* Animations */
@@ -831,6 +926,171 @@ body::before {
 }
 .no-scrollbar {
   scrollbar-width: none;
+}
+
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--accent) 32%, transparent) transparent;
+}
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: color-mix(in srgb, var(--accent) 32%, transparent);
+  border-radius: 999px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: color-mix(in srgb, var(--accent) 52%, transparent);
+}
+
+/* Cozy micro-animations */
+@keyframes canopyBreeze {
+  0%,
+  100% {
+    transform: rotate(-1.6deg);
+  }
+  50% {
+    transform: rotate(1.8deg);
+  }
+}
+
+@keyframes ambientPetal {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.78;
+  }
+  80% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate(var(--apx, 38px), var(--apy, 108px)) rotate(240deg);
+    opacity: 0;
+  }
+}
+
+@keyframes fireflyFloat {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(0.85);
+    opacity: 0.32;
+  }
+  35% {
+    transform: translate(var(--fx, 8px), var(--fy, -10px)) scale(1.18);
+    opacity: 1;
+  }
+  70% {
+    transform: translate(calc(var(--fx, 8px) * -0.7), calc(var(--fy, -10px) * -0.4)) scale(0.95);
+    opacity: 0.65;
+  }
+}
+
+@keyframes starRise {
+  0% {
+    transform: translateY(0) scale(0.5);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-96px) scale(1.15);
+    opacity: 0;
+  }
+}
+
+@keyframes checkRipple {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(2.15);
+    opacity: 0;
+  }
+}
+
+@keyframes waxSealPop {
+  0% {
+    transform: scale(0.55) rotate(-14deg);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.12) rotate(4deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes moodBounce {
+  0% {
+    transform: scale(0.92);
+  }
+  50% {
+    transform: scale(1.14);
+  }
+  100% {
+    transform: scale(1.03);
+  }
+}
+
+@keyframes streakGlow {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 0px var(--gold));
+    opacity: 0.9;
+  }
+  50% {
+    filter: drop-shadow(0 0 6px var(--gold));
+    opacity: 1;
+  }
+}
+
+.anim-canopy-breeze {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: canopyBreeze 6.4s ease-in-out infinite;
+}
+
+.anim-ambient-petal {
+  animation: ambientPetal var(--apd, 9s) ease-in-out infinite;
+}
+
+.anim-firefly {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: fireflyFloat var(--fd, 5.2s) ease-in-out infinite;
+}
+
+.anim-star-rise {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: starRise 1.3s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+.anim-check-ripple {
+  animation: checkRipple 0.65s cubic-bezier(0.16, 0.84, 0.32, 1) forwards;
+}
+
+.anim-wax-seal {
+  animation: waxSealPop 0.55s cubic-bezier(0.2, 1.5, 0.4, 1) both;
+}
+
+.anim-mood-pop {
+  animation: moodBounce 0.38s cubic-bezier(0.2, 1.5, 0.4, 1) both;
+}
+
+.anim-streak-glow {
+  animation: streakGlow 2.4s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

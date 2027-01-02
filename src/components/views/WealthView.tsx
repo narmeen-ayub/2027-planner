@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { Sparkles, X } from 'lucide-react';
 import { usePlanner } from '@/context/PlannerContext';
 import { MONTH_SHORT, dateKey, todayDate } from '@/lib/dates';
+import { ThemedSelect } from '../ThemedSelect';
 
 const SPEND_CATEGORIES: [string, string][] = [
   ['Home', '#d9b578'],
@@ -23,7 +24,7 @@ export function WealthView() {
   const cur = state.currency || '$';
   const fmtMoney = (v: number) => `${cur}${cur.length > 1 ? ' ' : ''}${nf.format(v || 0)}`;
 
-  const [dropAnim, setDropAnim] = useState(false);
+  const [burstKey, setBurstKey] = useState(0);
   const [jarModalOpen, setJarModalOpen] = useState(false);
   const [jarGoalInput, setJarGoalInput] = useState(String(w.jar.goal || ''));
   const [jarNowInput, setJarNowInput] = useState(String(w.jar.now || ''));
@@ -38,10 +39,12 @@ export function WealthView() {
   const monthVals = w.months.map((m) => Number(m.income) || 0);
   const maxBar = Math.max(monthlyTarget, ...monthVals, 1) * 1.15;
 
-  // Jar math
+  // Glowing firefly / starlight jar math
   const jar = w.jar;
   const jarRatio = jar.goal > 0 ? Math.min(1, Math.max(0, jar.now / jar.goal)) : 0;
-  const coinCount = Math.round(jarRatio * 26);
+  const fireflyCount = Math.max(4, Math.min(14, Math.round(4 + jarRatio * 10)));
+  const glowFillH = Math.round(jarRatio * 158);
+  const glowFillY = 204 - glowFillH;
 
   const addToJar = (amount: number, e: React.MouseEvent<HTMLButtonElement>) => {
     const wasFunded = jar.goal > 0 && jar.now >= jar.goal;
@@ -53,10 +56,9 @@ export function WealthView() {
         jar: { ...prev.wealth.jar, now: nextNow },
       },
     }));
-    setDropAnim(false);
-    requestAnimationFrame(() => setDropAnim(true));
-    setTimeout(() => setDropAnim(false), 950);
-    emitXp(e.currentTarget, `+${cur}${amount}`, '#f0d49a');
+    setBurstKey(Date.now());
+    setTimeout(() => setBurstKey(0), 1400);
+    emitXp(e.currentTarget, `+${cur}${amount}`, 'var(--gold)');
     if (!wasFunded && jar.goal > 0 && nextNow >= jar.goal) {
       toast(`${jar.name} is fully funded!`);
     }
@@ -136,22 +138,21 @@ export function WealthView() {
         </div>
 
         <div className="flex items-center gap-2.5">
-          <label className="flex items-center gap-2 text-[13px] text-[var(--mute)]">
+          <div className="flex items-center gap-2 text-[13px] text-[var(--mute)]">
             <span>Currency</span>
-            <select
+            <ThemedSelect
               value={cur}
-              onChange={(e) =>
-                updateState((prev) => ({ ...prev, currency: e.target.value }))
+              onChange={(v) =>
+                updateState((prev) => ({ ...prev, currency: v }))
               }
-              className="input-field py-1.5 text-[14px] w-auto"
-            >
-              {['$', '€', '£', 'PKR', 'AED', 'CHF'].map((c) => (
-                <option key={c} value={c}>
-                  {c}
-                </option>
-              ))}
-            </select>
-          </label>
+              ariaLabel="Currency"
+              className="w-auto min-w-[82px] py-1.5 text-[14px]"
+              options={['$', '€', '£', 'PKR', 'AED', 'CHF'].map((c) => ({
+                value: c,
+                label: c,
+              }))}
+            />
+          </div>
           <button
             type="button"
             onClick={() =>
@@ -356,22 +357,38 @@ export function WealthView() {
           <div className="relative flex items-center justify-center py-1">
             <svg viewBox="0 0 200 220" className="h-[196px] w-[178px] overflow-visible">
               <defs>
-                <linearGradient id="jarCoinGrad" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stopColor="#fff1c0" />
-                  <stop offset="0.5" stopColor="#e8c56a" />
-                  <stop offset="1" stopColor="#c79a3a" />
+                <linearGradient id="jarGlowFill" x1="0" y1="1" x2="0" y2="0">
+                  <stop offset="0" stopColor="var(--p1)" stopOpacity="0.62" />
+                  <stop offset="0.55" stopColor="var(--accent)" stopOpacity="0.38" />
+                  <stop offset="1" stopColor="var(--gold)" stopOpacity="0.12" />
                 </linearGradient>
+                <radialGradient id="jarOrbHalo">
+                  <stop offset="0" stopColor="var(--gold)" stopOpacity="0.72" />
+                  <stop offset="1" stopColor="var(--gold)" stopOpacity="0" />
+                </radialGradient>
                 <linearGradient id="jarGlassGrad" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0" stopColor="#fff" stopOpacity="0.42" />
-                  <stop offset="0.3" stopColor="#fff" stopOpacity="0.08" />
-                  <stop offset="1" stopColor="#fff" stopOpacity="0.25" />
+                  <stop offset="0" stopColor="#fff" stopOpacity="0.32" />
+                  <stop offset="0.28" stopColor="#fff" stopOpacity="0.05" />
+                  <stop offset="1" stopColor="#fff" stopOpacity="0.18" />
                 </linearGradient>
                 <clipPath id="jarClip">
                   <path d="M40 52q0-10 12-10h96q12 0 12 10v136q0 16-16 16H56q-16 0-16-16z" />
                 </clipPath>
               </defs>
+              {/* Soft outer ambient halo behind jar */}
+              <ellipse
+                cx="100"
+                cy="148"
+                rx="66"
+                ry="54"
+                fill="var(--gold)"
+                opacity={0.05 + jarRatio * 0.14}
+                style={{ transition: 'opacity 0.8s ease' }}
+              />
+              {/* Lid */}
               <rect x="58" y="14" width="84" height="20" rx="7" fill="var(--p1)" />
               <rect x="52" y="32" width="96" height="10" rx="5" fill="var(--p2)" />
+              {/* Jar body */}
               <path
                 d="M40 52q0-10 12-10h96q12 0 12 10v136q0 16-16 16H56q-16 0-16-16z"
                 fill="var(--card2)"
@@ -379,30 +396,53 @@ export function WealthView() {
                 strokeWidth="2"
               />
               <g clipPath="url(#jarClip)">
-                {Array.from({ length: coinCount }, (_, i) => {
-                  const row = Math.floor(i / 5);
-                  const col = i % 5;
-                  const x = 58 + col * 21 + (row % 2 ? 9 : 0) + ((i * 7) % 5) - 2;
-                  const y = 188 - row * 13 - ((i * 3) % 4);
+                {/* Smooth rising theme-tinted light fill */}
+                <rect
+                  x="38"
+                  y={glowFillY}
+                  width="124"
+                  height={glowFillH + 6}
+                  fill="url(#jarGlowFill)"
+                  style={{ transition: 'y 0.85s cubic-bezier(0.22, 1, 0.36, 1), height 0.85s cubic-bezier(0.22, 1, 0.36, 1)' }}
+                />
+                {/* Glowing drifting firefly / starlight orbs */}
+                {Array.from({ length: fireflyCount }, (_, i) => {
+                  const x = 56 + ((i * 29 + 11) % 88);
+                  const baseY = 186 - ((i * 23) % Math.max(46, Math.round(52 + jarRatio * 102)));
+                  const fx = ((i % 2 === 0 ? 1 : -1) * (6 + (i % 4) * 2.5));
+                  const fy = -(8 + (i % 3) * 4);
+                  const r = 2 + (i % 3) * 0.8;
                   return (
                     <g
                       key={i}
-                      className={dropAnim && i === coinCount - 1 ? 'coin-drop' : undefined}
+                      className="anim-firefly"
+                      style={
+                        {
+                          '--fx': `${fx}px`,
+                          '--fy': `${fy}px`,
+                          '--fd': `${4.6 + (i % 4) * 0.85}s`,
+                          animationDelay: `${(i * 0.45) % 4}s`,
+                        } as React.CSSProperties
+                      }
                     >
-                      <ellipse cx={x} cy={y + 2} rx="13" ry="5.5" fill="#9a7226" />
-                      <ellipse cx={x} cy={y} rx="13" ry="5.5" fill="url(#jarCoinGrad)" />
-                      <ellipse
-                        cx={x}
-                        cy={y}
-                        rx="8"
-                        ry="3"
-                        fill="none"
-                        stroke="#fff6d0"
-                        strokeOpacity="0.65"
-                      />
+                      <circle cx={x} cy={baseY} r={r * 4.2} fill="url(#jarOrbHalo)" />
+                      <circle cx={x} cy={baseY} r={r} fill="#fff8e3" />
                     </g>
                   );
                 })}
+                {/* Rising starlight burst on deposit */}
+                {burstKey > 0 &&
+                  [60, 78, 96, 112, 128, 142].map((bx, i) => (
+                    <circle
+                      key={`${burstKey}-${i}`}
+                      cx={bx}
+                      cy={178 + (i % 2) * 10}
+                      r={2.2 + (i % 3) * 0.7}
+                      fill="#fff6dd"
+                      className="anim-star-rise"
+                      style={{ animationDelay: `${i * 0.08}s` }}
+                    />
+                  ))}
               </g>
               <path
                 d="M40 52q0-10 12-10h96q12 0 12 10v136q0 16-16 16H56q-16 0-16-16z"
@@ -412,7 +452,7 @@ export function WealthView() {
               <path
                 d="M52 60v120"
                 stroke="#fff"
-                strokeOpacity="0.45"
+                strokeOpacity="0.4"
                 strokeWidth="4.5"
                 strokeLinecap="round"
               />
@@ -448,7 +488,7 @@ export function WealthView() {
               </button>
             </div>
             <div className="flex flex-wrap gap-2 pt-1">
-              {[25, 100, 400].map((amt, i) => (
+              {[100, 500, 1000].map((amt, i) => (
                 <button
                   key={amt}
                   type="button"
@@ -566,17 +606,17 @@ export function WealthView() {
           </div>
 
           <form onSubmit={addExpense} className="flex flex-wrap gap-2 pt-1">
-            <select
-              className="input-field flex-1 min-w-[140px]"
+            <ThemedSelect
+              className="flex-1 min-w-[140px]"
               value={spendCat}
-              onChange={(e) => setSpendCat(e.target.value)}
-            >
-              {SPEND_CATEGORIES.map(([n]) => (
-                <option key={n} value={n}>
-                  {n}
-                </option>
-              ))}
-            </select>
+              onChange={setSpendCat}
+              ariaLabel="Spending category"
+              options={SPEND_CATEGORIES.map(([n, c]) => ({
+                value: n,
+                label: n,
+                dotColor: c,
+              }))}
+            />
             <input
               type="number"
               min={0}

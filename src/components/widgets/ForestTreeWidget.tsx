@@ -202,36 +202,107 @@ export function ForestTreeWidget() {
           <rect x="148" y="102" width="24" height="68" rx="6" fill="#69483b" />
           <path d="M158 104 Q162 132 164 166" stroke="#856050" strokeWidth="3" opacity="0.55" fill="none" />
 
-          {/* Canopy clusters */}
-          <g
-            transform={`translate(160, 74) scale(${canopyScale}) translate(-160, -74)`}
-            style={{ transition: 'transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1)' }}
-          >
-            <circle cx="118" cy="86" r="34" fill="url(#blossomA)" />
-            <circle cx="202" cy="86" r="33" fill="url(#blossomA)" />
-            <circle cx="160" cy="54" r="42" fill="url(#blossomB)" />
-            <circle cx="136" cy="64" r="32" fill="url(#blossomB)" />
-            <circle cx="186" cy="62" r="31" fill="url(#blossomB)" />
-            <circle cx="160" cy="80" r="30" fill="url(#blossomA)" opacity="0.95" />
-            {/* Sparkles on blossoms */}
-            {[
-              [122, 62],
-              [164, 34],
-              [198, 72],
-              [144, 82],
-              [178, 52],
-            ].map(([bx, by], i) => (
-              <circle
-                key={i}
-                cx={bx}
-                cy={by}
-                r="2.4"
-                fill="#fff"
-                className="anim-twinkle"
-                style={{ animationDelay: `${i * 0.5}s` }}
-              />
-            ))}
+          {/* Canopy clusters with gentle breeze sway */}
+          <g className="anim-canopy-breeze">
+            <g
+              transform={`translate(160, 74) scale(${canopyScale}) translate(-160, -74)`}
+              style={{ transition: 'transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1)' }}
+            >
+              <circle cx="118" cy="86" r="34" fill="url(#blossomA)" />
+              <circle cx="202" cy="86" r="33" fill="url(#blossomA)" />
+              <circle cx="160" cy="54" r="42" fill="url(#blossomB)" />
+              <circle cx="136" cy="64" r="32" fill="url(#blossomB)" />
+              <circle cx="186" cy="62" r="31" fill="url(#blossomB)" />
+              <circle cx="160" cy="80" r="30" fill="url(#blossomA)" opacity="0.95" />
+              {/* Sparkles on blossoms */}
+              {[
+                [122, 62],
+                [164, 34],
+                [198, 72],
+                [144, 82],
+                [178, 52],
+              ].map(([bx, by], i) => (
+                <circle
+                  key={i}
+                  cx={bx}
+                  cy={by}
+                  r="2.4"
+                  fill="#fff"
+                  className="anim-twinkle"
+                  style={{ animationDelay: `${i * 0.5}s` }}
+                />
+              ))}
+            </g>
           </g>
+
+          {/* Soft ambient drifting petals */}
+          {[
+            { cx: 118, cy: 76, apx: 42, apy: 96, d: 9.5, delay: 0 },
+            { cx: 192, cy: 70, apx: -34, apy: 102, d: 11, delay: 2.8 },
+            { cx: 148, cy: 64, apx: 26, apy: 106, d: 10.2, delay: 5.1 },
+            { cx: 176, cy: 82, apx: -24, apy: 92, d: 8.8, delay: 7.2 },
+          ].map((ap, i) => (
+            <ellipse
+              key={i}
+              cx={ap.cx}
+              cy={ap.cy}
+              rx="3.6"
+              ry="2"
+              fill={fp.petal}
+              className="anim-ambient-petal"
+              style={
+                {
+                  '--apx': `${ap.apx}px`,
+                  '--apy': `${ap.apy}px`,
+                  '--apd': `${ap.d}s`,
+                  animationDelay: `${ap.delay}s`,
+                } as React.CSSProperties
+              }
+            />
+          ))}
+
+          {/* Floating glowing fireflies orbiting the living tree */}
+          {[
+            { cx: 78, cy: 112, fx: 12, fy: -16, d: 5.4, delay: 0 },
+            { cx: 242, cy: 104, fx: -14, fy: -12, d: 6.2, delay: 1.4 },
+            { cx: 102, cy: 148, fx: 10, fy: -10, d: 4.8, delay: 2.6 },
+            { cx: 222, cy: 144, fx: -10, fy: -14, d: 5.8, delay: 3.3 },
+            { cx: 162, cy: 24, fx: 14, fy: 8, d: 6.5, delay: 0.8 },
+          ].map((ff, i) => (
+            <g key={i}>
+              <circle
+                cx={ff.cx}
+                cy={ff.cy}
+                r="6"
+                fill="var(--gold)"
+                opacity="0.22"
+                className="anim-firefly"
+                style={
+                  {
+                    '--fx': `${ff.fx}px`,
+                    '--fy': `${ff.fy}px`,
+                    '--fd': `${ff.d}s`,
+                    animationDelay: `${ff.delay}s`,
+                  } as React.CSSProperties
+                }
+              />
+              <circle
+                cx={ff.cx}
+                cy={ff.cy}
+                r="2.1"
+                fill="#fff6dd"
+                className="anim-firefly"
+                style={
+                  {
+                    '--fx': `${ff.fx}px`,
+                    '--fy': `${ff.fy}px`,
+                    '--fd': `${ff.d}s`,
+                    animationDelay: `${ff.delay}s`,
+                  } as React.CSSProperties
+                }
+              />
+            </g>
+          ))}
 
           {/* Fallen petals on meadow */}
           {[112, 134, 152, 174, 198, 212].map((px, i) => (
